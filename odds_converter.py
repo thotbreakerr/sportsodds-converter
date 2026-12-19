@@ -2,10 +2,8 @@ def decimalOddsToAmerican(user_input):
     decimal_odds = float(user_input)
     if decimal_odds >= 2.0:
         a_odds = (decimal_odds - 1) * 100   # Dogs
-        print("+" + f"{a_odds:.3f}")
     else:
         a_odds = -100 / (decimal_odds - 1)  # Favorites
-        print(f"{a_odds:.3f}")
 
     return a_odds
 
@@ -21,6 +19,10 @@ def americanOddsToProbability(user_input):
         print(f"{implied_probability:.3f}")
 
     return implied_probability
+
+def decimalOddsToProbability(user_input):
+    american_odds = decimalOddsToAmerican(user_input)
+    return americanOddsToProbability(str(american_odds))
 
 def devig():
     underdog_decimal = input("Underdog odds(decimal): ")
